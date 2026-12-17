@@ -1,8 +1,8 @@
 # Window Stream
 
-Pick one window on one machine and watch it live in a tab on another. One HTML file, no
-install, no server: the video goes straight from the sharing browser to the watching browser
-over WebRTC. The two sides pair by copying a short text code each way.
+Pick a window and watch it live in a browser tab. One HTML file, no install, no server. To
+show the window in a tab on another machine, the video goes straight from browser to browser
+over WebRTC, paired by copying a short text code each way.
 
 Live: https://tg-techie-agents.github.io/window-stream/
 
@@ -10,17 +10,21 @@ Or open `dist/index.html` in a browser, from disk or from any static web host, a
 
 ## Use
 
-**Sharing side**
+Open the page, press "Choose a window", pick one in your browser's own picker, and it appears in
+the tab. Nothing is sent anywhere; the page has no server.
 
-1. Choose "Share a window", then "Choose a window". Your browser shows its own picker; only
-   what you pick is sent. The page cannot see your other windows.
-2. "Make code", then send the code to the watching side (message, chat, anything).
-3. Paste the reply code the watching side sends back and press "Connect".
+**To show it on another machine instead**, open "Show it on another machine instead":
 
-**Watching side**
+*Sending side*
 
-1. Choose "Watch a window", paste the sharing side's code, press "Make reply code".
-2. Send the reply code back. The window appears below once the sharing side connects.
+1. "Send a window", then "Choose a window". Only what you pick is sent.
+2. "Make code", and send the code to the receiving side (message, chat, anything).
+3. Paste the reply code it sends back and press "Connect".
+
+*Receiving side*
+
+1. "Receive a window", paste the sending side's code, press "Make reply code".
+2. Send the reply code back. The window appears once the sending side connects.
 
 The page shows how the two sides are connected (same network, direct, relayed) and the video
 size and frame rate.

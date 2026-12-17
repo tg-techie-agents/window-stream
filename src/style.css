@@ -30,3 +30,7 @@ details{margin:.5rem 0 1rem}
 summary{cursor:pointer;color:var(--mut)}
 input[type=text]{width:100%;padding:.45rem;background:var(--bg);border:1px solid var(--line);border-radius:.5rem}
 [hidden]{display:none!important}
+details.more{margin-top:1.25rem}
+details.more>summary{font-weight:600;color:var(--fg)}
+#panel-view{margin-bottom:.5rem}
+#vw-pick{font-size:1.1rem;padding:.8rem 1.4rem}

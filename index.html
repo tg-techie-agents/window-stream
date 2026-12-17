@@ -9,11 +9,20 @@
 <body>
 <main>
   <h1>Window Stream</h1>
-  <p class="lede">Pick one window on one machine and watch it live in a tab on another. The video goes straight between the two browsers; this page has no server and sends nothing anywhere else.</p>
+  <p class="lede">Pick a window and see it live here. Nothing is sent anywhere.</p>
 
+  <section class="panel" id="panel-view">
+    <div class="row"><button class="primary" id="vw-pick">Choose a window&hellip;</button><button id="vw-stop" hidden>Stop</button><button id="vw-full" hidden>Full screen</button></div>
+    <p class="hint">Your browser shows its own picker, and the window you pick appears here.</p>
+    <div id="vw-status" class="status" role="status" aria-live="polite"></div>
+    <video id="vw-video" muted playsinline autoplay controls hidden aria-label="The window you chose"></video>
+  </section>
+
+  <details class="more" id="more">
+    <summary>Show it on another machine instead</summary>
   <div class="tabs" role="group" aria-label="What do you want to do?">
-    <button id="tab-share" aria-pressed="true">Share a window</button>
-    <button id="tab-watch" aria-pressed="false">Watch a window</button>
+    <button id="tab-share" aria-pressed="true">Send a window</button>
+    <button id="tab-watch" aria-pressed="false">Receive a window</button>
   </div>
 
   <details>
@@ -22,6 +31,7 @@
     <label for="stun">STUN server (optional)</label>
     <input type="text" id="stun" placeholder="stun:stun.example.org:3478" autocomplete="off" spellcheck="false">
   </details>
+
 
   <section class="panel" id="panel-share">
     <ol>
@@ -64,6 +74,7 @@
       <div class="row"><button id="wa-full">Full screen</button><button id="wa-stop">Stop watching</button></div>
     </div>
   </section>
+  </details>
 </main>
 <script type="module" src="/src/main.ts"></script>
 </body>

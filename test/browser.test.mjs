@@ -11,15 +11,29 @@ const url = process.env.WS_URL || 'file://' + path.join(here, '..', 'dist', 'ind
 const chrome = await launchChrome({
   port: 9444,
   args: ['--window-size=1000,900', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],
-  urls: [url + '?role=share', url + '?role=watch'],
+  urls: [url + '?role=share', url + '?role=watch', url + '?role=view'],
 });
 let failed = null;
 try {
   const A = await attach(chrome, 'role=share');
   const B = await attach(chrome, 'role=watch');
+  const C = await attach(chrome, 'role=view');
   const click = async (s, id) => s.send('Runtime.evaluate', { expression: `document.getElementById('${id}').click()`, userGesture: true });
   await A.waitFor("document.documentElement.dataset.ready === '1'", { label: 'share page script started', timeoutMs: 15000 });
   await B.waitFor("document.documentElement.dataset.ready === '1'", { label: 'watch page script started', timeoutMs: 15000 });
+  // View here: one click on the page's default tab, the chosen window shows in this tab, no pairing.
+  await C.waitFor("document.documentElement.dataset.ready === '1'", { label: 'view page script started', timeoutMs: 15000 });
+  if (!(await C.eval("document.getElementById('panel-view').offsetParent !== null && !document.getElementById('more').open"))) throw new Error('the one-click view is not the first thing, or the pairing part is open by default');
+  await click(C, 'vw-pick');
+  await C.waitFor("document.getElementById('vw-video').videoWidth > 0 && !document.getElementById('vw-video').paused", { label: 'window shown in this tab', timeoutMs: 15000 });
+  console.log('view here:', await C.eval("document.getElementById('vw-status').textContent"));
+  const v1 = await C.eval("document.getElementById('vw-video').getVideoPlaybackQuality().totalVideoFrames");
+  await sleep(1200);
+  const v2 = await C.eval("document.getElementById('vw-video').getVideoPlaybackQuality().totalVideoFrames");
+  if (!(v2 > v1)) throw new Error(`view-here frames not advancing (${v1} -> ${v2})`);
+  await click(C, 'vw-stop');
+  if (!(await C.eval("document.getElementById('vw-video').hidden"))) throw new Error('stop did not hide the video');
+  console.log('view here frames advancing:', v1, '->', v2, 'and stop works');
   console.log('secure context:', await A.eval('window.isSecureContext'));
 
   await click(B, 'tab-watch');
