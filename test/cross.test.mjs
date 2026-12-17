@@ -39,7 +39,7 @@ async function pickFirefoxWindow() {
 let chrome = null, chromeSessions = [];
 async function open(kind, tag) {
   if (kind === 'firefox') {
-    const f = await connectFirefox();
+    const f = await connectFirefox(+(process.env.WS_FF_PORT || 9222));
     await f.goto(FF_URL);
     return f;
   }

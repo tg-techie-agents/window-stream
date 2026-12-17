@@ -50,10 +50,11 @@ Only what has been run is listed (2026-12-17); everything else is untested, not 
 |---|---|---|
 | Chrome 159, macOS | Chrome 159, macOS | works (two tabs, Chrome's fake capture source) |
 | Chrome 159, macOS | Firefox 162.0.1, Ubuntu 22.04.5 (X11, snap) | works |
+| Chrome 159, macOS | Firefox 162.0.1, macOS (headless) | works |
 | Firefox 162.0.1, Ubuntu 22.04.5 (X11, snap), one window chosen in Firefox's picker | Chrome 159, macOS | works: 1280x781 at 30 fps, only that window's content arrived |
 
 Not yet tested: Wayland sessions (the default on Ubuntu 22.04 desktops), Safari, Edge,
-Windows, Firefox on macOS, and two physical machines or networks. The Ubuntu machine above was a
+Windows, Firefox sharing on macOS, and two physical machines or networks. The Ubuntu machine above was a
 virtual machine on the same host as the Chrome side.
 
 ## How it works

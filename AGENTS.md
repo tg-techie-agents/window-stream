@@ -64,6 +64,8 @@ misses something, add its shape to `test/scan.test.mjs`.
 
 Passing: Chrome 159 (macOS) to Chrome; Chrome 159 (macOS) sharing to Firefox 162.0.1 on
 Ubuntu 22.04.5 (X11) watching; Firefox 162.0.1 on that Ubuntu picking one window in its real
-picker (1280x781 against a 1280x800 screen) with Chrome watching at 30 fps, frame inspected.
-Untested: Wayland on Ubuntu 22.04, Safari, Edge, Firefox on macOS, Windows, two physical
+picker (1280x781 against a 1280x800 screen) with Chrome watching at 30 fps, frame inspected;
+Chrome 159 sharing to headless Firefox 162.0.1 on macOS watching (`WS_FF_PORT` picks the BiDi port).
+Untested: Wayland on Ubuntu 22.04, Safari, Edge, Firefox sharing on macOS (needs Screen Recording
+permission), Windows, two physical
 machines or networks, Firefox sharing to Firefox.
