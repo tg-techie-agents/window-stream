@@ -17,7 +17,7 @@ function reset(message = '', kind?: 'ok' | 'bad'): void {
 
 if (!navigator.mediaDevices?.getDisplayMedia) {
   $<HTMLButtonElement>('vw-pick').disabled = true;
-  setStatus(status, 'This browser cannot capture a window (no getDisplayMedia).', 'bad');
+  setStatus(status, 'This browser cannot capture a window or screen (no getDisplayMedia).', 'bad');
 }
 
 $('vw-pick').onclick = async () => {
@@ -28,7 +28,7 @@ $('vw-pick').onclick = async () => {
   const track = s.getVideoTracks()[0]!;
   stream = s;
   try { track.contentHint = 'detail'; } catch { /* optional */ }
-  track.onended = () => reset('The window was closed or capture was stopped.');
+  track.onended = () => reset('Capture ended: the window was closed or sharing was stopped.');
   video.srcObject = s; video.hidden = false;
   stop.hidden = false; full.hidden = false;
   video.play().catch(() => {});

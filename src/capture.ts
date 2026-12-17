@@ -14,5 +14,5 @@ export function describeCapture(track: MediaStreamTrack): string {
   return kind + (s.width ? ' (' + s.width + '\u00d7' + s.height + ')' : '');
 }
 export function captureError(e: unknown): string {
-  return e instanceof Error && e.name === 'NotAllowedError' ? 'No window was chosen.' : 'Could not capture: ' + msgOf(e);
+  return e instanceof Error && e.name === 'NotAllowedError' ? 'Nothing was chosen.' : 'Could not capture: ' + msgOf(e);
 }
