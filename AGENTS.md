@@ -13,8 +13,10 @@ screen; one button is the product. Adding network code needs his words.
 
 1. **One button, one window.** The first screen is a single "Choose a window" button; the chosen
    window plays in the tab. Anything that is not that stays out of the file, not just out of sight.
-2. **Only the chosen window.** Picking happens in the browser's own picker; the page never sees
-   other windows. A browser that reports a whole-screen pick has it refused.
+2. **Specific windows work; whole screens are allowed too.** Picking happens in the browser's own
+   picker; the page never sees other windows and refuses nothing the person picks (operator,
+   2026-12-17 18:37: "It's fine if it supports whole screens too .. it just has to support specific
+   windows that's the whole use case"). Earlier I refused whole-screen picks; he rejected that.
 3. **Zero network after load.** No fetch, no WebRTC, no storage; the CSP enforces it.
 4. **Works where claimed.** Current Chrome, Edge, Safari, Firefox, and Firefox on Ubuntu 22.04. A
    browser and platform is "supported" only after a run there (version, date) under State.
@@ -58,6 +60,6 @@ without it. When a scan misses something, add its shape to `test/scan.test.mjs`.
 
 ## State (2026-12-17)
 
-Chrome 159 (macOS): view-here shows the window, Stop works (fake capture). Earlier builds: Firefox
+Chrome 159 (macOS): view-here shows the window and a whole-screen pick, Stop works (fake capture). Earlier builds: Firefox
 162.0.1 on Ubuntu 22.04.5 (X11) and on macOS captured a chosen window through their real pickers.
 The current simple page has not run in Firefox yet. Untested: Safari, Edge, Windows, Wayland.

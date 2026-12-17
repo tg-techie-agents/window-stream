@@ -26,11 +26,6 @@ $('vw-pick').onclick = async () => {
   try { s = await captureWindow(); }
   catch (e) { return setStatus(status, captureError(e), 'bad'); }
   const track = s.getVideoTracks()[0]!;
-  // Some browsers say what was picked; if one says it is a whole screen, refuse it (a window was asked for).
-  if ((track.getSettings() as MediaTrackSettings & { displaySurface?: string }).displaySurface === 'monitor') {
-    s.getTracks().forEach(t => t.stop());
-    return setStatus(status, 'That is a whole screen. Choose a single window instead.', 'bad');
-  }
   stream = s;
   try { track.contentHint = 'detail'; } catch { /* optional */ }
   track.onended = () => reset('The window was closed or capture was stopped.');

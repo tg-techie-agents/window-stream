@@ -11,8 +11,7 @@ Live: https://tg-techie-agents.github.io/window-stream/ , or open `dist/index.ht
 Press "Choose a window". Your browser shows its own picker; the window you pick plays in the tab.
 "Stop" ends it, "Full screen" fills the screen. The page never sees your other windows.
 
-Browsers that report what was picked (Chrome and Edge) have a whole-screen pick refused with a
-message. Firefox does not report it, so there the picker is the only guard: choose a window.
+A whole screen can be picked too; the page asks the browser to offer windows first and accepts any choice.
 
 ## Browsers
 

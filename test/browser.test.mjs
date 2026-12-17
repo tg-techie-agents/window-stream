@@ -30,6 +30,16 @@ try {
   await click('vw-stop');
   if (!(await s.eval("document.getElementById('vw-video').hidden"))) throw new Error('Stop did not hide the video');
   console.log('Stop works');
+  // A browser that reports a whole-screen pick (Chrome and Edge do) must still play it: the operator allows whole screens.
+  await s.eval(`(() => { const g = navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getDisplayMedia = async c => { const m = await g(c); const t = m.getVideoTracks()[0]; const gs = t.getSettings.bind(t);
+      t.getSettings = () => ({ ...gs(), displaySurface: 'monitor' }); return m; }; })()`);
+  await click('vw-pick');
+  await s.waitFor("document.getElementById('vw-video').videoWidth > 0 && !document.getElementById('vw-video').paused", { label: 'whole screen shown in this tab', timeoutMs: 15000 });
+  const st = await s.eval("document.getElementById('vw-status').textContent");
+  if (!/whole screen/.test(st)) throw new Error('whole-screen pick not shown: ' + st);
+  console.log('whole screen allowed:', st);
+  await click('vw-stop');
   console.log('PASS');
 } catch (e) { failed = e; console.log('FAIL:', e.message); }
 finally { await chrome.close(); }
