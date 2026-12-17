@@ -7,15 +7,13 @@ import { makeChecker } from './check.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const check = makeChecker();
-for (const name of ['index.html', 'pair.html']) {
+for (const name of ['index.html']) {
 const src = fs.readFileSync(path.join(root, 'dist', name), 'utf8');
 const T = name + ': ';
 
 check(T + 'every script is inline (no src), so the page needs nothing else', !/<script[^>]*\ssrc=/i.test(src) && /<script[^>]*>[^<]/.test(src));
 const ext = src.match(/<(?!a\b)[^>]*\s(?:src|href)\s*=\s*["'](?!data:|blob:|#)[^"']*/gi) || [];
 check(T + 'no src/href attribute loads anything', ext.length === 0, ext.join(' '));
-const links = [...src.matchAll(/<a\b[^>]*\shref\s*=\s*["']([^"']*)/gi)].map(m => m[1]);
-check(T + 'links go only to the other page of this site (relative)', links.every(h => /^(\.\/|pair\.html$|index\.html$|\.\/?$)/.test(h)), links.join(' '));
 check(T + 'no <link>, <img>, <iframe>, <object>, <embed>', !/<(link|img|iframe|object|embed)\b/i.test(src));
 const urls = (src.match(/https?:\/\/[^\s"'`)<]+/g) || []);
 check(T + 'no absolute http(s) URLs in the page', urls.length === 0, urls.join(' '));
@@ -36,7 +34,7 @@ check(T + 'no localStorage or cookies (nothing is kept between visits)', !/local
 
 
 if (name === 'index.html') {
-  check(T + 'the view page has no WebRTC and no pairing code at all', !/RTCPeerConnection|RTCRtpSender|CompressionStream|WS1\./.test(jsText));
+  check(T + 'the page has no WebRTC at all', !/RTCPeerConnection|RTCRtpSender|RTCDataChannel/.test(jsText));
   check(T + 'the view page is small (under 8 kB)', src.length < 8 * 1024, String(src.length));
 }
 }

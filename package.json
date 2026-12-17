@@ -6,10 +6,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && vite build --mode pair",
+    "build": "tsc && vite build",
     "typecheck": "tsc",
     "setup": "git config core.hooksPath scripts/hooks",
-    "test": "tsc && node test/signal.test.mjs && npm run -s build && node test/static.test.mjs && node test/scan.test.mjs",
+    "test": "tsc && npm run -s build && node test/static.test.mjs && node test/scan.test.mjs",
     "test:browser": "npm run -s build && node test/browser.test.mjs && node test/hosted.test.mjs",
     "scan": "node scripts/scan.mjs --strict --tree --history",
     "prepush": "node scripts/prepush.mjs"

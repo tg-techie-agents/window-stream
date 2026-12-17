@@ -20,7 +20,6 @@ run('typecheck and build', 'npm', ['run', 'build']);
 const drift = run('built output matches what is committed', 'git', ['status', '--porcelain', '--', 'dist'], { capture: true });
 if (drift.trim()) { console.error(`prepush: dist/ differs from a fresh build:\n${drift}Commit it first.`); process.exit(1); }
 run('static invariants', 'node', ['test/static.test.mjs']);
-run('pairing-code tests', 'node', ['test/signal.test.mjs']);
 run('scanner self-test', 'node', ['test/scan.test.mjs']);
 run('npm audit', 'npm', ['audit', '--audit-level=low']);
 console.log('\nprepush: all gates passed');

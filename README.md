@@ -1,93 +1,47 @@
 # Window Stream
 
-Pick a window and watch it live in a browser tab. One HTML file, no install, no server. To
-show the window in a tab on another machine, the video goes straight from browser to browser
-over WebRTC, paired by copying a short text code each way.
+Pick a window and watch it live in a browser tab. One small HTML file. After it has loaded, the
+page makes no network requests at all: its Content-Security-Policy is `default-src 'none'`, so the
+browser itself refuses any. Save the file and it works offline.
 
-Live: https://tg-techie-agents.github.io/window-stream/ (view a window here) and
-https://tg-techie-agents.github.io/window-stream/pair.html (send a window to another machine).
-
-Or open `dist/index.html` (or `dist/pair.html`) in a browser, from disk or from any static web host, at any path.
+Live: https://tg-techie-agents.github.io/window-stream/ , or open `dist/index.html` from disk.
 
 ## Use
 
-**View a window here** (`index.html`): press "Choose a window", pick one in your browser's own
-picker, and it appears in the tab. Nothing is sent anywhere. This page has no WebRTC or pairing
-code in it at all.
+Press "Choose a window". Your browser shows its own picker; the window you pick plays in the tab.
+"Stop" ends it, "Full screen" fills the screen. The page never sees your other windows.
 
-**Show a window on another machine** (`pair.html`, linked from the first page):
-
-*Sending side*
-
-1. "Send a window", then "Choose a window". Only what you pick is sent.
-2. "Make code", and send the code to the receiving side (message, chat, anything).
-3. Paste the reply code it sends back and press "Connect".
-
-*Receiving side*
-
-1. "Receive a window", paste the sending side's code, press "Make reply code".
-2. Send the reply code back. The window appears once the sending side connects.
-
-The page shows how the two sides are connected (same network, direct, relayed) and the video
-size and frame rate.
-
-## What it does and does not do
-
-- **No server of any kind.** The page's Content-Security-Policy is `default-src 'none'`, so the
-  browser itself refuses any request the page might make. The only traffic is the WebRTC
-  stream between the two browsers.
-- **Same network or VPN needs nothing else.** Across the internet, the two sides usually need
-  a STUN server to find each other. It is off by default; "Network options" lets you type one
-  on both sides, and doing so reveals your public address to that server.
-- **No relay (TURN).** If both sides are behind strict NATs or firewalls that block direct
-  connections, pairing fails; the page is written to report a failed connection (that path
-  has not been exercised yet). Adding a relay would mean a server, which
-  this project does not have.
-- **A code contains the machine's network addresses.** Give it only to the person you pair with.
-  It holds no password: anyone who gets the sharer's code can answer it and watch, so do not
-  post it.
-- **Video only.** No audio, no remote control, no clipboard. One viewer per code.
-- Sharing needs a browser that offers screen capture (`getDisplayMedia`); without it the page
-  disables sharing and says why. Watching needs only WebRTC.
+Browsers that report what was picked (Chrome and Edge) have a whole-screen pick refused with a
+message. Firefox does not report it, so there the picker is the only guard: choose a window.
 
 ## Browsers
 
-Only what has been run is listed (2026-12-17; the Chrome pairs were also run against the live site, and Firefox on macOS watching from it); everything else is untested, not unsupported.
+Only what has been run is listed (2026-12-17); everything else is untested, not unsupported.
 
-| Share | Watch | Result |
-|---|---|---|
-| Chrome 159, macOS | Chrome 159, macOS | works (two tabs, Chrome's fake capture source) |
-| Chrome 159, macOS | Firefox 162.0.1, Ubuntu 22.04.5 (X11, snap) | works |
-| Chrome 159, macOS | Firefox 162.0.1, macOS (headless) | works |
-| Firefox 162.0.1, Ubuntu 22.04.5 (X11, snap), one window chosen in Firefox's picker | Chrome 159, macOS | works: 1280x781 at 30 fps, only that window's content arrived |
+| Browser | Result |
+|---|---|
+| Chrome 159, macOS | the page shows the chosen window (Chrome's fake capture source) |
+| Firefox 162.0.1, Ubuntu 22.04.5 (X11, snap) | capturing a single window through Firefox's real picker worked (1280x781) on an earlier build of this page that shared the capture over WebRTC; the current page uses the same capture call but has not run there |
+| Firefox 162.0.1, macOS | capturing through macOS's window picker worked on that earlier build; the current page has not run there |
 
-Not yet tested: Wayland sessions (the default on Ubuntu 22.04 desktops), Safari, Edge,
-Windows, Firefox sharing on macOS, and two physical machines or networks. The Ubuntu machine above was a
-virtual machine on the same host as the Chrome side.
-
-## How it works
-
-The sharer calls `getDisplayMedia` and builds a WebRTC offer. The offer is waited on until the
-browser has gathered its addresses (so no trickle exchange is needed), packed (deflate, then
-base64url) into a single line prefixed `WS1.`, and shown as the code. The watcher turns it into
-an answer and returns it the same way. Codes measured 1,470 to 2,040 characters. Offers advertise only VP8,
-VP9, and H.264, since every current browser decodes those.
+Not tested: Safari, Edge, Windows, Wayland sessions (Ubuntu 22.04's default desktop).
 
 ## Development
 
-A standard TypeScript web project: Vite and `tsc` (dev dependencies only, nothing ships but your
-own code), Node 24 or later (developed on 26; the tests import `.ts` directly).
+A standard TypeScript web project: Vite and `tsc` (dev dependencies only; nothing ships but the
+code in `src/`). Node 24 or later (developed on 26).
 
-- `npm install`, then `npm run build` typechecks and writes `dist/index.html` and `dist/pair.html`:
-  each one static file with the script and style inlined and a relative base, so it also opens from disk. `npm run dev`
-  serves it with reload. `dist/` is committed so a Pages site can serve it as is.
-- `npm test`: typecheck, pairing-code tests, shipped-page invariants (CSP, no network reference,
-  no raw-HTML sinks, no `fetch`), and the public-data scanner's self-test.
-- `npm run test:browser`: two Chrome tabs pair through the page's own UI (Chrome's fake capture
-  source, so it checks pairing and video flow, not the picker), and the file is served from a
-  nested path over http to check that the browser asks the server for nothing else.
-- `node test/cross.test.mjs chrome-share firefox-watch` (or `firefox-share chrome-watch`): runs
-  Chrome here against Firefox on a Linux machine; see `AGENTS.md` for the setup and variables.
+- `npm install`, then `npm run build` typechecks and writes `dist/index.html`, one static file with
+  script and style inlined and a relative base, so it opens from disk and hosts at any path.
+  `dist/` is committed; a workflow publishes it to Pages.
+- `npm test`: typecheck, build, shipped-page invariants (CSP, no network reference, no `fetch`, no
+  WebRTC, no raw-HTML sinks), and the public-data scanner's self-test.
+- `npm run test:browser`: Chrome through the page's own UI (fake capture source), and the file
+  served from a nested path over http with a check that the server is asked for nothing but the
+  document. `WS_URL=<base url> node test/browser.test.mjs` tests a hosted copy.
 - `npm run setup` once per clone installs the git hooks; `npm run prepush` is the whole gate.
+
+Two-machine streaming over WebRTC with copied pairing codes existed on this site until 2026-12-17 and
+was removed as more than was wanted; it is kept in git at the tag `pairing-v1`.
 
 No licence has been chosen yet.

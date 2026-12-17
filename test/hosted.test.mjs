@@ -13,9 +13,9 @@ const check = makeChecker();
 const seen = [];
 const server = http.createServer((req, res) => {
   seen.push(req.url);
-  const m = /^\/some\/nested\/path\/?(index\.html|pair\.html)?$/.exec(req.url.split('?')[0]);
+  const m = /^\/some\/nested\/path\/?(index\.html)?$/.exec(req.url.split('?')[0]);
   if (!m) { res.writeHead(404).end('not found'); return; }
-  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(fs.readFileSync(path.join(dist, m[1] || 'index.html')));
+  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(fs.readFileSync(path.join(dist, 'index.html')));
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;

@@ -17,8 +17,8 @@
   "paths": [],
   "exempt": {
     "scripts/scan-allow.json": ["unlisted-url", "local-term"],
-    "test/signal.test.mjs": ["ip-address"],
     "package-lock.json": ["unlisted-url"],
+    "test/signal.test.mjs": ["ip-address"],
     "scripts/scan.mjs": ["session-url", "private-host", "credential-assignment"]
   }
 }

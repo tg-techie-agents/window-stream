@@ -9,7 +9,7 @@
 <body>
 <main>
   <h1>Window Stream</h1>
-  <p class="lede">Pick a window and see it live here. Nothing is sent anywhere.</p>
+  <p class="lede">Pick a window and see it live in this tab. This page makes no network requests; save it and it works offline.</p>
 
   <section class="panel" id="panel-view">
     <div class="row"><button class="primary" id="vw-pick">Choose a window&hellip;</button><button id="vw-stop" hidden>Stop</button><button id="vw-full" hidden>Full screen</button></div>
@@ -17,7 +17,6 @@
     <div id="vw-status" class="status" role="status" aria-live="polite"></div>
     <video id="vw-video" muted playsinline autoplay controls hidden aria-label="The window you chose"></video>
   </section>
-  <p class="hint"><a href="pair.html">Show a window on another machine instead</a></p>
 </main>
 <script type="module" src="/src/view-main.ts"></script>
 </body>

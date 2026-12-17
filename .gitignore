@@ -4,3 +4,4 @@ node_modules/
 .scan-denylist.local
 AGENTS.local.md
 test/*.xwd
+agent-scratch/
