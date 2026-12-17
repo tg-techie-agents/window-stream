@@ -4,7 +4,7 @@ Pick one window on one machine and watch it live in a tab on another. One HTML f
 install, no server: the video goes straight from the sharing browser to the watching browser
 over WebRTC. The two sides pair by copying a short text code each way.
 
-Open `dist/window-stream.html` in a browser (from disk or from a web host).
+Open `dist/index.html` in a browser, from disk or from any static web host, at any path.
 
 ## Use
 
@@ -67,12 +67,17 @@ VP9, and H.264, since every current browser decodes those.
 
 ## Development
 
-Node (developed on 26). `node build.mjs` writes `dist/window-stream.html` from `src/`.
+A standard TypeScript web project: Vite and `tsc` (dev dependencies only, nothing ships but your
+own code), Node 24 or later (developed on 26; the tests import `.ts` directly).
 
-- `npm test`: pairing-code tests, shipped-page invariants (CSP, no network reference, no raw-HTML
-  sinks), and the public-data scanner's self-test.
-- `npm run test:browser`: two Chrome tabs pair through the page's own UI. It needs Google Chrome
-  and uses Chrome's fake capture source, so it checks pairing and video flow, not the picker.
+- `npm install`, then `npm run build` typechecks and writes `dist/index.html`: one static file
+  with the script and style inlined and a relative base, so it also opens from disk. `npm run dev`
+  serves it with reload. `dist/` is committed so a Pages site can serve it as is.
+- `npm test`: typecheck, pairing-code tests, shipped-page invariants (CSP, no network reference,
+  no raw-HTML sinks, no `fetch`), and the public-data scanner's self-test.
+- `npm run test:browser`: two Chrome tabs pair through the page's own UI (Chrome's fake capture
+  source, so it checks pairing and video flow, not the picker), and the file is served from a
+  nested path over http to check that the browser asks the server for nothing else.
 - `node test/cross.test.mjs chrome-share firefox-watch` (or `firefox-share chrome-watch`): runs
   Chrome here against Firefox on a Linux machine; see `AGENTS.md` for the setup and variables.
 - `npm run setup` once per clone installs the git hooks; `npm run prepush` is the whole gate.

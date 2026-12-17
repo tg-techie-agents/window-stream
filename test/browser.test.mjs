@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { launchChrome, attach, sleep } from './cdp.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const url = 'file://' + path.join(here, '..', 'dist', 'window-stream.html');
+const url = 'file://' + path.join(here, '..', 'dist', 'index.html');
 const chrome = await launchChrome({
   port: 9444,
   args: ['--window-size=1000,900', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],

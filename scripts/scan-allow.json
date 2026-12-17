@@ -1,9 +1,10 @@
 {
   "_": "Reviewed exceptions for scripts/scan.mjs. Every URL in the repo must match one of these; add a line only after reading what it points at.",
   "urls": [
+    "^https://registry\\.npmjs\\.org/",
     "^https://example\\.com/?$",
     "^https://github\\.com/tg-techie-agents/",
-    "^http://127\\.0\\.0\\.1(:|/|\\$)"
+    "^http://127\\.0\\.0\\.1(:|/|$)"
   ],
   "bare": [],
   "emails": [
@@ -16,6 +17,7 @@
   "exempt": {
     "scripts/scan-allow.json": ["unlisted-url", "local-term"],
     "test/signal.test.mjs": ["ip-address"],
+    "package-lock.json": ["unlisted-url"],
     "scripts/scan.mjs": ["session-url", "private-host", "credential-assignment"]
   }
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
-const Sig = createRequire(import.meta.url)('../src/signal.js');
+
+import * as Sig from '../src/signal.ts';
 
 const sdp = 'v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\nm=video 9 UDP/TLS/RTP/SAVPF 96\r\n' + 'a=candidate:1 1 udp 2113937151 192.0.2.5 50000 typ host\r\n'.repeat(8);
 let n = 0;

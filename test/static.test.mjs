@@ -7,9 +7,9 @@ import { makeChecker } from './check.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const check = makeChecker();
-const src = fs.readFileSync(path.join(root, 'dist', 'window-stream.html'), 'utf8');
+const src = fs.readFileSync(path.join(root, 'dist', 'index.html'), 'utf8');
 
-check('no unfilled build markers', !/\/\*@[A-Z]+@\*\//.test(src));
+check('every script is inline (no src), so the page needs nothing else', !/<script[^>]*\ssrc=/i.test(src) && /<script[^>]*>[^<]/.test(src));
 const ext = src.match(/<[^>]*\s(?:src|href)\s*=\s*["'](?!data:|blob:|#)[^"']*/gi) || [];
 check('no src/href attribute loads anything', ext.length === 0, ext.join(' '));
 check('no <link>, <img>, <iframe>, <object>, <embed>', !/<(link|img|iframe|object|embed)\b/i.test(src));
@@ -25,7 +25,7 @@ if (csp) {
   check('CSP has no connect-src, frame-src or form-action escape hatch', !/(connect-src|frame-src|form-action)/.test(p), p);
   check("CSP does not allow 'unsafe-eval'", !/unsafe-eval/.test(p), p);
 }
-const jsText = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+const jsText = [...src.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
 check('no eval, document.write, innerHTML, or Function constructor', !/\b(eval|innerHTML|outerHTML|insertAdjacentHTML)\b|document\.write|new Function\b/.test(jsText));
 check('no fetch, XMLHttpRequest, WebSocket, sendBeacon', !/\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|EventSource)\b/.test(jsText));
 check('no localStorage or cookies (nothing is kept between visits)', !/localStorage|sessionStorage|document\.cookie|indexedDB/.test(jsText));

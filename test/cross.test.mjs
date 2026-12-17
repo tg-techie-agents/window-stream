@@ -3,7 +3,7 @@
 //   node test/cross.test.mjs firefox-share chrome-watch
 // Chrome runs on this Mac with fake capture; Firefox is the Ubuntu 22.04 test machine
 // (see AGENTS.md), started by test/ff-start.sh with remote debugging on port 9222,
-// with dist/window-stream.html pushed into that machine's home folder.
+// with dist/index.html pushed into that machine's home folder.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -13,9 +13,9 @@ import { connectFirefox } from './bidi.mjs';
 
 const [shareKind, watchKind] = process.argv.slice(2).map(a => a.split('-')[0]);
 const FF_URL = process.env.WS_FIREFOX_URL;
-if (!FF_URL) { console.error('set WS_FIREFOX_URL to the file URL of dist/window-stream.html on the Firefox machine'); process.exit(2); }
+if (!FF_URL) { console.error('set WS_FIREFOX_URL to the file URL of dist/index.html on the Firefox machine'); process.exit(2); }
 const here = path.dirname(fileURLToPath(import.meta.url));
-const CHROME_URL = 'file://' + path.join(here, '..', 'dist', 'window-stream.html');
+const CHROME_URL = 'file://' + path.join(here, '..', 'dist', 'index.html');
 
 // Drives Firefox's native capture popup on the Ubuntu machine's Xvfb display with xdotool:
 // open the "Select window or screen" list, take its first entry (the window), press Allow.

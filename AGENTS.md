@@ -19,9 +19,11 @@ another. WebRTC between the two browsers, paired with copied text codes; no serv
 
 ## Layout
 
-- `src/` sources: `page.template.html`, `style.css`, `signal.js` (pairing codes, pure),
-  `app.js`. `build.mjs` assembles `dist/window-stream.html`, a committed build output: change
-  `src/`, run `node build.mjs`, commit both.
+- A standard Vite + TypeScript project: `index.html`, `src/main.ts`, `app.ts` (UI and WebRTC),
+  `signal.ts` (pairing codes, pure; tests import it directly, Node strips the types),
+  `style.css`. `npm run build` typechecks and writes `dist/index.html`, one static file with
+  everything inlined (vite-plugin-singlefile, relative base, no preload polyfill). `dist/` is a
+  committed build output: change `src/`, build, commit both.
 - `scripts/scan.mjs` the public-data and security scan; `scan-allow.json` its reviewed
   exceptions; `prepush.mjs` the gate; `hooks/` the git hooks.
 - `test/` unit, browser, cross-browser, static, and scanner tests.
@@ -29,10 +31,11 @@ another. WebRTC between the two browsers, paired with copied text codes; no serv
 ## Commands
 
 - `npm run setup` once per clone (points git at `scripts/hooks`).
-- `npm test` pairing-code unit tests. `npm run test:browser` two real Chrome tabs through the
-  page's own UI, with Chrome's fake capture source: it checks pairing and video flow, not the
-  picker. `node test/static.test.mjs` the shipped-page invariants. `node test/scan.test.mjs`
-  the scanner's self-test. `npm run scan` strict scan, `npm run prepush` the whole gate.
+- `npm test` typecheck, pairing-code unit tests, build, shipped-page invariants, scanner
+  self-test. `npm run test:browser` two real Chrome tabs through the page's own UI, with
+  Chrome's fake capture source (pairing and video flow, not the picker), plus the file served
+  from a nested path over http. `npm run scan` strict scan, `npm run prepush` the whole gate
+  (clean `npm ci`, build, drift check, tests, `npm audit`).
 - `node test/cross.test.mjs <share>-<browser> <watch>-<browser>` (e.g. `chrome-share
   firefox-watch`) pairs Chrome on this machine with Firefox on a Linux machine reached by
   `orb` (OrbStack), started by `test/ff-start.sh` (Firefox WebDriver BiDi on port 9222).
@@ -45,8 +48,8 @@ another. WebRTC between the two browsers, paired with copied text codes; no serv
 ## Publishing is gated, mechanically
 
 `pre-commit` scans what is staged, `commit-msg` the message, `pre-push` runs
-`scripts/prepush.mjs` (strict scan of tree and history, fresh build equals committed `dist/`,
-static invariants, unit and scanner tests). Do not bypass a hook; do not widen `scan-allow.json`
+`scripts/prepush.mjs` (strict scan of tree and history, clean install and build equal committed `dist/`,
+static invariants, unit and scanner tests, `npm audit`). Do not bypass a hook; do not widen `scan-allow.json`
 without reading what the new entry points at. Machine-specific names live in
 `.scan-denylist.local` (gitignored); the strict scan refuses to run without it. When a scan
 misses something, add its shape to `test/scan.test.mjs`.
@@ -65,7 +68,8 @@ misses something, add its shape to `test/scan.test.mjs`.
 Passing: Chrome 159 (macOS) to Chrome; Chrome 159 (macOS) sharing to Firefox 162.0.1 on
 Ubuntu 22.04.5 (X11) watching; Firefox 162.0.1 on that Ubuntu picking one window in its real
 picker (1280x781 against a 1280x800 screen) with Chrome watching at 30 fps, frame inspected;
-Chrome 159 sharing to headless Firefox 162.0.1 on macOS watching (`WS_FF_PORT` picks the BiDi port).
+Chrome 159 sharing to headless Firefox 162.0.1 on macOS watching (`WS_FF_PORT` picks the BiDi port);
+the Ubuntu pairs re-run on the Vite/TypeScript build; dist served from a nested path over http.
 Untested: Wayland on Ubuntu 22.04, Safari, Edge, Firefox sharing on macOS (needs Screen Recording
 permission), Windows, two physical
 machines or networks, Firefox sharing to Firefox.
