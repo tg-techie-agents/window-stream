@@ -17,6 +17,9 @@ another. WebRTC between the two browsers, paired with copied text codes; no serv
 4. **Single file that opens from disk.** No server, install, or network to load it.
 5. **Public and clean.** Nothing personal or machine-specific reaches the repo or the site.
 
+Live: https://tg-techie-agents.github.io/window-stream/ (Pages, deployed by `.github/workflows/pages.yml`
+from the committed `dist/`). Source: https://github.com/tg-techie-agents/window-stream
+
 ## Layout
 
 - A standard Vite + TypeScript project: `index.html`, `src/main.ts`, `app.ts` (UI and WebRTC),
@@ -37,7 +40,7 @@ another. WebRTC between the two browsers, paired with copied text codes; no serv
   from a nested path over http. `npm run scan` strict scan, `npm run prepush` the whole gate
   (clean `npm ci`, build, drift check, tests, `npm audit`).
 - `node test/cross.test.mjs <share>-<browser> <watch>-<browser>` (e.g. `chrome-share
-  firefox-watch`) pairs Chrome on this machine with Firefox on a Linux machine reached by
+  firefox-watch`; `WS_URL` on `test:browser` tests a hosted copy) pairs Chrome on this machine with Firefox on a Linux machine reached by
   `orb` (OrbStack), started by `test/ff-start.sh` (Firefox WebDriver BiDi on port 9222).
   Env: `WS_FIREFOX_URL` (file URL of the page on that machine), `WS_ORB_MACHINE`,
   `WS_PICK=window` (drive Firefox's real picker with xdotool; coordinates were measured on
@@ -69,7 +72,8 @@ Passing: Chrome 159 (macOS) to Chrome; Chrome 159 (macOS) sharing to Firefox 162
 Ubuntu 22.04.5 (X11) watching; Firefox 162.0.1 on that Ubuntu picking one window in its real
 picker (1280x781 against a 1280x800 screen) with Chrome watching at 30 fps, frame inspected;
 Chrome 159 sharing to headless Firefox 162.0.1 on macOS watching (`WS_FF_PORT` picks the BiDi port);
-the Ubuntu pairs re-run on the Vite/TypeScript build; dist served from a nested path over http.
+the Ubuntu pairs re-run on the Vite/TypeScript build; dist served from a nested path over http;
+the live site (byte-identical to dist/) loads and pairs in Chrome 159 and with headless Firefox 162.0.1 on macOS.
 Untested: Wayland on Ubuntu 22.04, Safari, Edge, Firefox sharing on macOS (needs Screen Recording
 permission), Windows, two physical
 machines or networks, Firefox sharing to Firefox.

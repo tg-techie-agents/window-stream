@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { launchChrome, attach, sleep } from './cdp.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const url = 'file://' + path.join(here, '..', 'dist', 'index.html');
+// WS_URL tests a hosted copy (for example the live Pages site) instead of the local file.
+const url = process.env.WS_URL || 'file://' + path.join(here, '..', 'dist', 'index.html');
 const chrome = await launchChrome({
   port: 9444,
   args: ['--window-size=1000,900', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],

@@ -4,7 +4,9 @@ Pick one window on one machine and watch it live in a tab on another. One HTML f
 install, no server: the video goes straight from the sharing browser to the watching browser
 over WebRTC. The two sides pair by copying a short text code each way.
 
-Open `dist/index.html` in a browser, from disk or from any static web host, at any path.
+Live: https://tg-techie-agents.github.io/window-stream/
+
+Or open `dist/index.html` in a browser, from disk or from any static web host, at any path.
 
 ## Use
 
@@ -44,7 +46,7 @@ size and frame rate.
 
 ## Browsers
 
-Only what has been run is listed (2026-12-17); everything else is untested, not unsupported.
+Only what has been run is listed (2026-12-17; the Chrome pairs were also run against the live site, and Firefox on macOS watching from it); everything else is untested, not unsupported.
 
 | Share | Watch | Result |
 |---|---|---|
