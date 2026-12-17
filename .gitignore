@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+# this machine only; never committed
+.scan-denylist.local
+AGENTS.local.md
+test/*.xwd

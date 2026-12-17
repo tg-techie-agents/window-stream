@@ -1,0 +1,79 @@
+# Window Stream
+
+Pick one window on one machine and watch it live in a tab on another. One HTML file, no
+install, no server: the video goes straight from the sharing browser to the watching browser
+over WebRTC. The two sides pair by copying a short text code each way.
+
+Open `dist/window-stream.html` in a browser (from disk or from a web host).
+
+## Use
+
+**Sharing side**
+
+1. Choose "Share a window", then "Choose a window". Your browser shows its own picker; only
+   what you pick is sent. The page cannot see your other windows.
+2. "Make code", then send the code to the watching side (message, chat, anything).
+3. Paste the reply code the watching side sends back and press "Connect".
+
+**Watching side**
+
+1. Choose "Watch a window", paste the sharing side's code, press "Make reply code".
+2. Send the reply code back. The window appears below once the sharing side connects.
+
+The page shows how the two sides are connected (same network, direct, relayed) and the video
+size and frame rate.
+
+## What it does and does not do
+
+- **No server of any kind.** The page's Content-Security-Policy is `default-src 'none'`, so the
+  browser itself refuses any request the page might make. The only traffic is the WebRTC
+  stream between the two browsers.
+- **Same network or VPN needs nothing else.** Across the internet, the two sides usually need
+  a STUN server to find each other. It is off by default; "Network options" lets you type one
+  on both sides, and doing so reveals your public address to that server.
+- **No relay (TURN).** If both sides are behind strict NATs or firewalls that block direct
+  connections, pairing fails; the page is written to report a failed connection (that path
+  has not been exercised yet). Adding a relay would mean a server, which
+  this project does not have.
+- **A code contains the machine's network addresses.** Give it only to the person you pair with.
+  It holds no password: anyone who gets the sharer's code can answer it and watch, so do not
+  post it.
+- **Video only.** No audio, no remote control, no clipboard. One viewer per code.
+- Sharing needs a browser that offers screen capture (`getDisplayMedia`); without it the page
+  disables sharing and says why. Watching needs only WebRTC.
+
+## Browsers
+
+Only what has been run is listed (2026-12-17); everything else is untested, not unsupported.
+
+| Share | Watch | Result |
+|---|---|---|
+| Chrome 159, macOS | Chrome 159, macOS | works (two tabs, Chrome's fake capture source) |
+| Chrome 159, macOS | Firefox 162.0.1, Ubuntu 22.04.5 (X11, snap) | works |
+| Firefox 162.0.1, Ubuntu 22.04.5 (X11, snap), one window chosen in Firefox's picker | Chrome 159, macOS | works: 1280x781 at 30 fps, only that window's content arrived |
+
+Not yet tested: Wayland sessions (the default on Ubuntu 22.04 desktops), Safari, Edge,
+Windows, Firefox on macOS, and two physical machines or networks. The Ubuntu machine above was a
+virtual machine on the same host as the Chrome side.
+
+## How it works
+
+The sharer calls `getDisplayMedia` and builds a WebRTC offer. The offer is waited on until the
+browser has gathered its addresses (so no trickle exchange is needed), packed (deflate, then
+base64url) into a single line prefixed `WS1.`, and shown as the code. The watcher turns it into
+an answer and returns it the same way. Codes measured 1,470 to 2,040 characters. Offers advertise only VP8,
+VP9, and H.264, since every current browser decodes those.
+
+## Development
+
+Node (developed on 26). `node build.mjs` writes `dist/window-stream.html` from `src/`.
+
+- `npm test`: pairing-code tests, shipped-page invariants (CSP, no network reference, no raw-HTML
+  sinks), and the public-data scanner's self-test.
+- `npm run test:browser`: two Chrome tabs pair through the page's own UI. It needs Google Chrome
+  and uses Chrome's fake capture source, so it checks pairing and video flow, not the picker.
+- `node test/cross.test.mjs chrome-share firefox-watch` (or `firefox-share chrome-watch`): runs
+  Chrome here against Firefox on a Linux machine; see `AGENTS.md` for the setup and variables.
+- `npm run setup` once per clone installs the git hooks; `npm run prepush` is the whole gate.
+
+No licence has been chosen yet.

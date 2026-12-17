@@ -1,0 +1,15 @@
+{
+  "name": "window-stream",
+  "version": "0.1.0",
+  "description": "Pick a window on one machine and watch it in a browser tab on another: one self-contained page, WebRTC, no server.",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "setup": "git config core.hooksPath scripts/hooks",
+    "test": "node test/signal.test.mjs && node test/static.test.mjs && node test/scan.test.mjs",
+    "scan": "node scripts/scan.mjs --strict --tree --history",
+    "prepush": "node scripts/prepush.mjs",
+    "test:browser": "node build.mjs && node test/browser.test.mjs"
+  }
+}

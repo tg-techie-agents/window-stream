@@ -1,0 +1,60 @@
+// Two real Chrome tabs, one shares and one watches, paired through the page's own UI.
+// Chrome's fake media flags stand in for the window picker; this checks the mechanism
+// (pairing, WebRTC, video arriving), not that the picker lists real windows.
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { launchChrome, attach, sleep } from './cdp.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const url = 'file://' + path.join(here, '..', 'dist', 'window-stream.html');
+const chrome = await launchChrome({
+  port: 9444,
+  args: ['--window-size=1000,900', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],
+  urls: [url + '?role=share', url + '?role=watch'],
+});
+let failed = null;
+try {
+  const A = await attach(chrome, 'role=share');
+  const B = await attach(chrome, 'role=watch');
+  const click = async (s, id) => s.send('Runtime.evaluate', { expression: `document.getElementById('${id}').click()`, userGesture: true });
+  await A.waitFor("document.documentElement.dataset.ready === '1'", { label: 'share page script started', timeoutMs: 15000 });
+  await B.waitFor("document.documentElement.dataset.ready === '1'", { label: 'watch page script started', timeoutMs: 15000 });
+  console.log('secure context:', await A.eval('window.isSecureContext'));
+
+  await click(B, 'tab-watch');
+  await click(A, 'sh-pick');
+  await A.waitFor("document.getElementById('sh-make').disabled === false", { label: 'window chosen', timeoutMs: 15000 });
+  console.log('share status:', await A.eval("document.getElementById('sh-status').textContent"));
+  await click(A, 'sh-make');
+  await A.waitFor("document.getElementById('sh-offer').value.startsWith('WS1.')", { label: 'offer code' });
+  const offer = await A.eval("document.getElementById('sh-offer').value");
+  console.log('offer code length:', offer.length);
+
+  await B.eval(`document.getElementById('wa-offer').value = ${JSON.stringify(offer)}`);
+  await click(B, 'wa-make');
+  await B.waitFor("document.getElementById('wa-reply').value.startsWith('WS1.')", { label: 'reply code' });
+  const reply = await B.eval("document.getElementById('wa-reply').value");
+  await A.eval(`document.getElementById('sh-answer').value = ${JSON.stringify(reply)}`);
+  await click(A, 'sh-apply');
+
+  await B.waitFor("/Connected/.test(document.getElementById('wa-status').textContent) && /\\d+\u00d7\\d+/.test(document.getElementById('wa-status').textContent)", { label: 'watcher connected with video size', timeoutMs: 30000 });
+  console.log('watch status:', await B.eval("document.getElementById('wa-status').textContent"));
+  await B.waitFor("document.getElementById('wa-video').videoWidth > 0 && !document.getElementById('wa-video').paused", { label: 'video playing' });
+  const t1 = await B.eval("document.getElementById('wa-video').getVideoPlaybackQuality().totalVideoFrames");
+  await sleep(1500);
+  const t2 = await B.eval("document.getElementById('wa-video').getVideoPlaybackQuality().totalVideoFrames");
+  if (!(t2 > t1)) throw new Error(`video frames not advancing (${t1} -> ${t2})`);
+  console.log(`frames advancing: ${t1} -> ${t2}`);
+  console.log('share status now:', await A.eval("document.getElementById('sh-status').textContent"));
+
+  // Wrong-direction paste is refused with a readable message, and nothing connects.
+  await click(B, 'wa-stop');
+  await B.eval(`document.getElementById('wa-offer').value = ${JSON.stringify(reply)}`);
+  await click(B, 'wa-make');
+  const msg = await B.eval("document.getElementById('wa-status').textContent");
+  if (!/sharing side/.test(msg)) throw new Error('wrong-direction message missing: ' + msg);
+  console.log('wrong-direction paste refused:', msg);
+  console.log('PASS');
+} catch (e) { failed = e; console.log('FAIL:', e.message); }
+finally { await chrome.close(); }
+process.exit(failed ? 1 : 0);
