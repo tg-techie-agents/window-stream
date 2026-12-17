@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && vite build --mode pair",
     "typecheck": "tsc",
     "setup": "git config core.hooksPath scripts/hooks",
     "test": "tsc && node test/signal.test.mjs && npm run -s build && node test/static.test.mjs && node test/scan.test.mjs",

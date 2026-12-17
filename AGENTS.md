@@ -1,8 +1,9 @@
 # Window Stream
 
-One self-contained HTML page. Main use: pick a window, see it live in this tab (one click, no
-network). Optional, under a disclosure: send it to a tab on another machine over WebRTC, paired
-with copied text codes; no server. The operator asked for the simple case first (2026-12-17). If
+Two self-contained HTML pages. `index.html`: pick a window, see it live in this tab (one click,
+no network, no WebRTC in the file). `pair.html`: send it to a tab on another machine over WebRTC,
+paired with copied text codes; no server. The operator asked for the simple case first and
+called hiding the complex one under a disclosure "smooshing" (2026-12-17): keep them separate. If
 `AGENTS.local.md` exists, read it too (this machine's context, never committed).
 
 ## Goals, in order
@@ -25,10 +26,11 @@ from the committed `dist/`). Source: https://github.com/tg-techie-agents/window-
 
 ## Layout
 
-- A standard Vite + TypeScript project: `index.html`, `src/main.ts`, `app.ts` (UI and WebRTC),
-  `signal.ts` (pairing codes, pure; tests import it directly, Node strips the types),
-  `style.css`. `npm run build` typechecks and writes `dist/index.html`, one static file with
-  everything inlined (vite-plugin-singlefile, relative base, no preload polyfill). `dist/` is a
+- A standard Vite + TypeScript project: `index.html` + `src/view-main.ts`/`view.ts` (view here),
+  `pair.html` + `pair-main.ts`/`pair.ts` (WebRTC UI), shared `dom.ts`, `capture.ts`, `signal.ts`
+  (pairing codes, pure; tests import it directly, Node strips the types), `style.css`.
+  `npm run build` typechecks and writes `dist/index.html` and `dist/pair.html`, each one static
+  file with everything inlined (vite-plugin-singlefile, relative base, no preload polyfill). `dist/` is a
   committed build output: change `src/`, build, commit both.
 - `scripts/scan.mjs` the public-data and security scan; `scan-allow.json` its reviewed
   exceptions; `prepush.mjs` the gate; `hooks/` the git hooks.

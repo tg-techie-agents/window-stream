@@ -4,16 +4,18 @@ Pick a window and watch it live in a browser tab. One HTML file, no install, no 
 show the window in a tab on another machine, the video goes straight from browser to browser
 over WebRTC, paired by copying a short text code each way.
 
-Live: https://tg-techie-agents.github.io/window-stream/
+Live: https://tg-techie-agents.github.io/window-stream/ (view a window here) and
+https://tg-techie-agents.github.io/window-stream/pair.html (send a window to another machine).
 
-Or open `dist/index.html` in a browser, from disk or from any static web host, at any path.
+Or open `dist/index.html` (or `dist/pair.html`) in a browser, from disk or from any static web host, at any path.
 
 ## Use
 
-Open the page, press "Choose a window", pick one in your browser's own picker, and it appears in
-the tab. Nothing is sent anywhere; the page has no server.
+**View a window here** (`index.html`): press "Choose a window", pick one in your browser's own
+picker, and it appears in the tab. Nothing is sent anywhere. This page has no WebRTC or pairing
+code in it at all.
 
-**To show it on another machine instead**, open "Show it on another machine instead":
+**Show a window on another machine** (`pair.html`, linked from the first page):
 
 *Sending side*
 
@@ -76,8 +78,8 @@ VP9, and H.264, since every current browser decodes those.
 A standard TypeScript web project: Vite and `tsc` (dev dependencies only, nothing ships but your
 own code), Node 24 or later (developed on 26; the tests import `.ts` directly).
 
-- `npm install`, then `npm run build` typechecks and writes `dist/index.html`: one static file
-  with the script and style inlined and a relative base, so it also opens from disk. `npm run dev`
+- `npm install`, then `npm run build` typechecks and writes `dist/index.html` and `dist/pair.html`:
+  each one static file with the script and style inlined and a relative base, so it also opens from disk. `npm run dev`
   serves it with reload. `dist/` is committed so a Pages site can serve it as is.
 - `npm test`: typecheck, pairing-code tests, shipped-page invariants (CSP, no network reference,
   no raw-HTML sinks, no `fetch`), and the public-data scanner's self-test.

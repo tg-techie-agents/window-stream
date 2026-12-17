@@ -1,19 +1,10 @@
 import { encode, decode, slim } from './signal.ts';
+import { $, msgOf, setStatus } from './dom.ts';
+import { captureWindow, describeCapture, captureError } from './capture.ts';
 
 const WAIT_ICE_MS = 5000;
 
 // ---- shared helpers ----------------------------------------------------------
-const $ = <T extends HTMLElement = HTMLElement>(id: string): T => {
-  const e = document.getElementById(id);
-  if (!e) throw new Error('missing element #' + id);
-  return e as T;
-};
-const msgOf = (e: unknown): string => (e instanceof Error ? e.message : String(e));
-
-function setStatus(el: HTMLElement, text: string, kind?: 'ok' | 'bad'): void {
-  el.textContent = text;
-  el.className = 'status' + (kind ? ' ' + kind : '');
-}
 function steps(list: HTMLElement[], on: number): void {
   list.forEach((li, i) => li.classList.toggle('off', i > on));
 }
@@ -69,23 +60,6 @@ async function describePath(pc: RTCPeerConnection): Promise<string> {
   return kinds.every(k => k === 'host') ? 'direct, same network' : 'direct';
 }
 
-// displaySurface is a hint some browsers honour; the picker stays the person's choice.
-function captureWindow(): Promise<MediaStream> {
-  return navigator.mediaDevices.getDisplayMedia({
-    video: { displaySurface: 'window', frameRate: { ideal: 30, max: 60 } } as MediaTrackConstraints,
-    audio: false,
-  });
-}
-function describeCapture(track: MediaStreamTrack): string {
-  const s = track.getSettings() as MediaTrackSettings & { displaySurface?: string };
-  const kind = s.displaySurface === 'monitor' ? 'a whole screen' : s.displaySurface === 'browser' ? 'a browser tab'
-    : s.displaySurface === 'window' ? 'a window' : 'your selection';
-  return kind + (s.width ? ' (' + s.width + '\u00d7' + s.height + ')' : '');
-}
-function captureError(e: unknown): string {
-  return e instanceof Error && e.name === 'NotAllowedError' ? 'No window was chosen.' : 'Could not capture: ' + msgOf(e);
-}
-
 // ---- role switch -------------------------------------------------------------
 function show(role: 'share' | 'watch'): void {
   $('tab-share').setAttribute('aria-pressed', String(role === 'share'));
@@ -95,40 +69,6 @@ function show(role: 'share' | 'watch'): void {
 }
 $('tab-share').onclick = () => show('share');
 $('tab-watch').onclick = () => show('watch');
-
-// ---- view here (no network: the capture is shown in this tab) ---------------
-const vwStatus = $('vw-status');
-const vwVideo = $<HTMLVideoElement>('vw-video');
-const vwStop = $<HTMLButtonElement>('vw-stop');
-const vwFull = $<HTMLButtonElement>('vw-full');
-let vwStream: MediaStream | null = null;
-
-function vwReset(message = '', kind?: 'ok' | 'bad'): void {
-  if (vwStream) { vwStream.getTracks().forEach(t => { t.onended = null; t.stop(); }); vwStream = null; }
-  vwVideo.srcObject = null; vwVideo.hidden = true;
-  vwStop.hidden = true; vwFull.hidden = true;
-  setStatus(vwStatus, message, kind);
-}
-if (!navigator.mediaDevices?.getDisplayMedia) {
-  $<HTMLButtonElement>('vw-pick').disabled = true;
-  setStatus(vwStatus, 'This browser cannot capture a window (no getDisplayMedia).', 'bad');
-}
-$('vw-pick').onclick = async () => {
-  vwReset();
-  let stream: MediaStream;
-  try { stream = await captureWindow(); }
-  catch (e) { return setStatus(vwStatus, captureError(e), 'bad'); }
-  vwStream = stream;
-  const track = stream.getVideoTracks()[0]!;
-  try { track.contentHint = 'detail'; } catch { /* optional */ }
-  track.onended = () => vwReset('The window was closed or capture was stopped.');
-  vwVideo.srcObject = stream; vwVideo.hidden = false;
-  vwStop.hidden = false; vwFull.hidden = false;
-  vwVideo.play().catch(() => {});
-  setStatus(vwStatus, 'Showing ' + describeCapture(track) + '.', 'ok');
-};
-vwStop.onclick = () => vwReset('Stopped.');
-vwFull.onclick = () => { void vwVideo.requestFullscreen?.(); };
 
 // ---- share -------------------------------------------------------------------
 const sh: { pc: RTCPeerConnection | null; stream: MediaStream | null } = { pc: null, stream: null };

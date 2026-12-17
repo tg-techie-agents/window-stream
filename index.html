@@ -17,65 +17,8 @@
     <div id="vw-status" class="status" role="status" aria-live="polite"></div>
     <video id="vw-video" muted playsinline autoplay controls hidden aria-label="The window you chose"></video>
   </section>
-
-  <details class="more" id="more">
-    <summary>Show it on another machine instead</summary>
-  <div class="tabs" role="group" aria-label="What do you want to do?">
-    <button id="tab-share" aria-pressed="true">Send a window</button>
-    <button id="tab-watch" aria-pressed="false">Receive a window</button>
-  </div>
-
-  <details>
-    <summary>Network options</summary>
-    <p class="hint">Two machines on the same network, or on the same VPN such as Tailscale, need nothing here. Across the internet, a STUN server helps the two sides find each other, but asking one reveals your public address to it, so it is off unless you fill this in. Set it on both sides.</p>
-    <label for="stun">STUN server (optional)</label>
-    <input type="text" id="stun" placeholder="stun:stun.example.org:3478" autocomplete="off" spellcheck="false">
-  </details>
-
-
-  <section class="panel" id="panel-share">
-    <ol>
-      <li class="step" id="sh-1"><h2>Choose what to share</h2>
-        <div class="row"><button class="primary" id="sh-pick">Choose a window&hellip;</button><button id="sh-stop" hidden>Stop sharing</button></div>
-        <p class="hint">Your browser shows its own picker. Only what you pick leaves this machine.</p>
-        <video id="sh-preview" class="small" muted playsinline autoplay hidden aria-label="Preview of what you are sharing"></video>
-      </li>
-      <li class="step" id="sh-2"><h2>Make a code for the watching side</h2>
-        <div class="row"><button id="sh-make" disabled>Make code</button><button id="sh-copy">Copy code</button></div>
-        <label for="sh-offer" class="hint">Your code</label>
-        <textarea id="sh-offer" readonly spellcheck="false"></textarea>
-        <p class="hint">The code includes this machine&rsquo;s network addresses. Give it only to the person you are pairing with.</p>
-      </li>
-      <li class="step" id="sh-3"><h2>Paste the watching side&rsquo;s reply</h2>
-        <label for="sh-answer" class="hint">Reply code</label>
-        <textarea id="sh-answer" spellcheck="false"></textarea>
-        <div class="row"><button class="primary" id="sh-apply" disabled>Connect</button></div>
-      </li>
-    </ol>
-    <div id="sh-status" class="status" role="status" aria-live="polite"></div>
-  </section>
-
-  <section class="panel" id="panel-watch" hidden>
-    <ol>
-      <li class="step" id="wa-1"><h2>Paste the sharing side&rsquo;s code</h2>
-        <label for="wa-offer" class="hint">Code from the sharing side</label>
-        <textarea id="wa-offer" spellcheck="false"></textarea>
-        <div class="row"><button class="primary" id="wa-make">Make reply code</button></div>
-      </li>
-      <li class="step" id="wa-2"><h2>Send the reply back</h2>
-        <div class="row"><button id="wa-copy">Copy reply</button></div>
-        <label for="wa-reply" class="hint">Your reply code</label>
-        <textarea id="wa-reply" readonly spellcheck="false"></textarea>
-      </li>
-    </ol>
-    <div id="wa-status" class="status" role="status" aria-live="polite"></div>
-    <div id="wa-stage" class="stage" hidden>
-      <video id="wa-video" muted playsinline autoplay controls aria-label="The shared window"></video>
-      <div class="row"><button id="wa-full">Full screen</button><button id="wa-stop">Stop watching</button></div>
-    </div>
-  </section>
-  </details>
+  <p class="hint"><a href="pair.html">Show a window on another machine instead</a></p>
 </main>
-<script type="module" src="/src/main.ts"></script>
+<script type="module" src="/src/view-main.ts"></script>
 </body>
 </html>

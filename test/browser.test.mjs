@@ -7,11 +7,13 @@ import { launchChrome, attach, sleep } from './cdp.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // WS_URL tests a hosted copy (for example the live Pages site) instead of the local file.
-const url = process.env.WS_URL || 'file://' + path.join(here, '..', 'dist', 'index.html');
+const base = process.env.WS_URL || 'file://' + path.join(here, '..', 'dist') + '/';
+const url = base + 'pair.html';
+const viewUrl = base + 'index.html';
 const chrome = await launchChrome({
   port: 9444,
   args: ['--window-size=1000,900', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],
-  urls: [url + '?role=share', url + '?role=watch', url + '?role=view'],
+  urls: [url + '?role=share', url + '?role=watch', viewUrl + '?role=view'],
 });
 let failed = null;
 try {
@@ -23,7 +25,7 @@ try {
   await B.waitFor("document.documentElement.dataset.ready === '1'", { label: 'watch page script started', timeoutMs: 15000 });
   // View here: one click on the page's default tab, the chosen window shows in this tab, no pairing.
   await C.waitFor("document.documentElement.dataset.ready === '1'", { label: 'view page script started', timeoutMs: 15000 });
-  if (!(await C.eval("document.getElementById('panel-view').offsetParent !== null && !document.getElementById('more').open"))) throw new Error('the one-click view is not the first thing, or the pairing part is open by default');
+  if (!(await C.eval("document.getElementById('panel-view').offsetParent !== null && !document.getElementById('tab-share') && !document.getElementById('sh-pick')"))) throw new Error('the view page is not just the one view panel');
   await click(C, 'vw-pick');
   await C.waitFor("document.getElementById('vw-video').videoWidth > 0 && !document.getElementById('vw-video').paused", { label: 'window shown in this tab', timeoutMs: 15000 });
   console.log('view here:', await C.eval("document.getElementById('vw-status').textContent"));

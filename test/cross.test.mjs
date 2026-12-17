@@ -13,9 +13,9 @@ import { connectFirefox } from './bidi.mjs';
 
 const [shareKind, watchKind] = process.argv.slice(2).map(a => a.split('-')[0]);
 const FF_URL = process.env.WS_FIREFOX_URL;
-if (!FF_URL) { console.error('set WS_FIREFOX_URL to the file URL of dist/index.html on the Firefox machine'); process.exit(2); }
+if (!FF_URL) { console.error('set WS_FIREFOX_URL to the URL of pair.html (dist/pair.html) as the Firefox machine can open it'); process.exit(2); }
 const here = path.dirname(fileURLToPath(import.meta.url));
-const CHROME_URL = 'file://' + path.join(here, '..', 'dist', 'index.html');
+const CHROME_URL = 'file://' + path.join(here, '..', 'dist', 'pair.html');
 
 // Drives Firefox's native capture popup on the Ubuntu machine's Xvfb display with xdotool:
 // open the "Select window or screen" list, take its first entry (the window), press Allow.
