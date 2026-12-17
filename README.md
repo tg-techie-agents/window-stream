@@ -1,6 +1,6 @@
 # Window Stream
 
-Pick a window and watch it live in a browser tab. One small HTML file. After it has loaded, the
+Stream windows and screens from your machine to the browser. One small HTML file. After it has loaded, the
 page makes no network requests at all: its Content-Security-Policy is `default-src 'none'`, so the
 browser itself refuses any. Save the file and it works offline.
 
@@ -8,10 +8,9 @@ Live: https://tg-techie-agents.github.io/window-stream/ , or open `dist/index.ht
 
 ## Use
 
-Press "Choose a window". Your browser shows its own picker; the window you pick plays in the tab.
-"Stop" ends it, "Full screen" fills the screen. The page never sees your other windows.
-
-A whole screen can be picked too; the page asks the browser to offer windows first and accepts any choice.
+Press "Choose a window". Your browser shows its own picker; the window or screen you pick plays in
+the tab. "Stop" ends it, "Full screen" fills the screen. The page never sees what you did not pick.
+"Save this page" (footer) downloads the page itself as it loaded, so it works offline.
 
 ## Browsers
 

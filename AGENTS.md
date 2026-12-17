@@ -13,6 +13,9 @@ screen; one button is the product. Adding network code needs his words.
 
 1. **One button, one window.** The first screen is a single "Choose a window" button; the chosen
    window plays in the tab. Anything that is not that stays out of the file, not just out of sight.
+   The footer carries the version and a discreet "Save this page" link, because the operator asked
+   (2026-12-17: "maybe have a discrete save button" and "missing basic artifact/website things like
+   version number , etc"). The page's copy is his wording; do not rewrite it.
 2. **Specific windows work; whole screens are allowed too.** Picking happens in the browser's own
    picker; the page never sees other windows and refuses nothing the person picks (operator,
    2026-12-17 18:37: "It's fine if it supports whole screens too .. it just has to support specific
@@ -29,7 +32,7 @@ https://github.com/tg-techie-agents/window-stream
 
 ## Layout
 
-- Vite + TypeScript: `index.html`, `src/view-main.ts`, `view.ts`, `capture.ts`, `dom.ts`,
+- Vite + TypeScript: `index.html`, `src/view-main.ts`, `view.ts`, `capture.ts`, `save.ts`, `dom.ts`,
   `style.css`. `npm run build` typechecks and writes `dist/index.html`, one static file with
   everything inlined. `dist/` is committed: change `src/`, build, commit both.
 - `scripts/scan.mjs` public-data and security scan; `scan-allow.json` its reviewed exceptions;
@@ -55,6 +58,7 @@ without it. When a scan misses something, add its shape to `test/scan.test.mjs`.
 - Commits are authored as the repository's public noreply identity, no harness or session
   trailers (the scanner rejects them). Run `git status` before staging; stage paths explicitly.
 - Text from the page's own state goes in with `textContent`, never as markup.
+- The version is `package.json`'s; bump it when the page's behaviour changes (the build puts it in the footer and a meta tag).
 - README claims come from a recorded run; say "measured once" when it was.
 - No licence has been chosen. Do not add one; it is the owner's call.
 

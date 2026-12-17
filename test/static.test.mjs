@@ -14,7 +14,7 @@ const T = name + ': ';
 check(T + 'every script is inline (no src), so the page needs nothing else', !/<script[^>]*\ssrc=/i.test(src) && /<script[^>]*>[^<]/.test(src));
 const ext = src.match(/<(?!a\b)[^>]*\s(?:src|href)\s*=\s*["'](?!data:|blob:|#)[^"']*/gi) || [];
 check(T + 'no src/href attribute loads anything', ext.length === 0, ext.join(' '));
-check(T + 'no <link>, <img>, <iframe>, <object>, <embed>', !/<(link|img|iframe|object|embed)\b/i.test(src));
+check(T + 'no <img>, <iframe>, <object>, <embed>, and the only <link> is an inline data: icon', !/<(img|iframe|object|embed)\b/i.test(src) && (src.match(/<link\b[^>]*>/gi) || []).every(l => /\srel="icon"\s+href="data:/.test(l)));
 const urls = (src.match(/https?:\/\/[^\s"'`)<]+/g) || []);
 check(T + 'no absolute http(s) URLs in the page', urls.length === 0, urls.join(' '));
 
@@ -28,14 +28,15 @@ if (csp) {
   check("CSP does not allow 'unsafe-eval'", !/unsafe-eval/.test(p), p);
 }
 const jsText = [...src.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
-check(T + 'no eval, document.write, innerHTML, or Function constructor', !/\b(eval|innerHTML|outerHTML|insertAdjacentHTML)\b|document\.write|new Function\b/.test(jsText));
+// outerHTML is read (to save the page) and never assigned.
+check(T + 'no eval, document.write, markup assignment, or Function constructor', !/\b(eval|insertAdjacentHTML)\b|\b(inner|outer)HTML\s*[+]?=(?!=)|\binnerHTML\b|document\.write|new Function\b/.test(jsText));
 check(T + 'no fetch, XMLHttpRequest, WebSocket, sendBeacon', !/\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|EventSource)\b/.test(jsText));
 check(T + 'no localStorage or cookies (nothing is kept between visits)', !/localStorage|sessionStorage|document\.cookie|indexedDB/.test(jsText));
 
 
 if (name === 'index.html') {
   check(T + 'the page has no WebRTC at all', !/RTCPeerConnection|RTCRtpSender|RTCDataChannel/.test(jsText));
-  check(T + 'the view page is small (under 8 kB)', src.length < 8 * 1024, String(src.length));
+  check(T + 'the view page is small (under 10 kB)', src.length < 10 * 1024, String(src.length));
 }
 }
 check.done();

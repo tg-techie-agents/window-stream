@@ -2,22 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Stream windows and screens from your machine to the browser. One page, no network requests after it loads.">
+<meta name="color-scheme" content="light dark">
+<meta name="application-name" content="Window Stream">
+<meta name="version" content="__VERSION__">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3QgeD0nMycgeT0nNicgd2lkdGg9JzI2JyBoZWlnaHQ9JzIwJyByeD0nMycgZmlsbD0nIzFiNWZkNicvPjxyZWN0IHg9JzcnIHk9JzEwJyB3aWR0aD0nMTgnIGhlaWdodD0nMTInIHJ4PScxLjUnIGZpbGw9JyNmZmYnLz48L3N2Zz4=">
 <title>Window Stream</title>
 </head>
 <body>
 <main>
   <h1>Window Stream</h1>
-  <p class="lede">Pick a window and see it live in this tab. This page makes no network requests; save it and it works offline.</p>
+  <p class="lede">Stream windows and screens from your machine to the browser&hellip; for those pesky system and streaming browser compatibility bugs. This page makes no network requests; save it to use offline.</p>
 
-  <section class="panel" id="panel-view">
+  <section class="panel">
     <div class="row"><button class="primary" id="vw-pick">Choose a window&hellip;</button><button id="vw-stop" hidden>Stop</button><button id="vw-full" hidden>Full screen</button></div>
-    <p class="hint">Your browser shows its own picker. Choose a window (a whole screen works too) and it appears here.</p>
+    <p class="hint">Your browser shows its own picker. Choose a window or screen and it appears here.</p>
     <div id="vw-status" class="status" role="status" aria-live="polite"></div>
     <video id="vw-video" muted playsinline autoplay controls hidden aria-label="What you chose"></video>
   </section>
 </main>
+<footer>Window Stream v__VERSION__ &middot; <button class="quiet" id="save">Save this page</button></footer>
 <script type="module" src="/src/view-main.ts"></script>
 </body>
 </html>

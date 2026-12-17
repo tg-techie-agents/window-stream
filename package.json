@@ -1,7 +1,7 @@
 {
   "name": "window-stream",
-  "version": "0.1.0",
-  "description": "Pick a window on one machine and watch it in a browser tab on another: one self-contained page, WebRTC, no server.",
+  "version": "0.2.0",
+  "description": "Pick a window or screen and watch it live in a browser tab: one self-contained page, no network after it loads.",
   "private": true,
   "type": "module",
   "scripts": {

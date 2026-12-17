@@ -18,8 +18,11 @@ try {
   const s = await attach(chrome, '?t');
   const click = id => s.send('Runtime.evaluate', { expression: `document.getElementById('${id}').click()`, userGesture: true });
   await s.waitFor("document.documentElement.dataset.ready === '1'", { label: 'page script started', timeoutMs: 15000 });
-  if (!(await s.eval("!!document.getElementById('vw-pick') && document.querySelectorAll('button:not([hidden])').length === 1"))) throw new Error('the first screen is not exactly one button');
-  console.log('first screen: one button');
+  if (!(await s.eval("!!document.getElementById('vw-pick') && document.querySelectorAll('main button:not([hidden])').length === 1 && document.querySelectorAll('button:not([hidden])').length === 2 && !!document.querySelector('footer #save')"))) throw new Error('the first screen is not one button plus the discreet Save in the footer');
+  console.log('first screen: one button, Save in the footer');
+  const ver = await s.eval("document.querySelector('meta[name=version]').content");
+  if (!(/^\d+\.\d+\.\d+$/.test(ver) && (await s.eval('document.querySelector("footer").textContent')).includes('v' + ver))) throw new Error('version missing or not shown: ' + ver);
+  console.log('version shown:', ver);
   await click('vw-pick');
   await s.waitFor("document.getElementById('vw-video').videoWidth > 0 && !document.getElementById('vw-video').paused", { label: 'window shown in this tab', timeoutMs: 15000 });
   console.log('status:', await s.eval("document.getElementById('vw-status').textContent"));
@@ -40,6 +43,14 @@ try {
   if (!/whole screen/.test(st)) throw new Error('whole-screen pick not shown: ' + st);
   console.log('whole screen allowed:', st);
   await click('vw-stop');
+  // Save this page: after all the above, the saved file is still the page as it loaded.
+  await s.eval(`(() => { const c = URL.createObjectURL.bind(URL); window.__saved = null; URL.createObjectURL = b => { window.__saved = b.text(); return c(b); }; })()`);
+  await click('save');
+  const saved = await s.eval('window.__saved');
+  if (!/^<!DOCTYPE html>/.test(saved) || !saved.includes("default-src 'none'") || !saved.includes('type="module"')) throw new Error('saved file is not the page');
+  // (the script text itself contains words like "Showing", so check the markup: empty status, no ready flag)
+  if (/<html[^>]*data-ready/.test(saved) || !/id="vw-status"[^>]*><\/div>/.test(saved) || !/<video[^>]*\shidden/.test(saved)) throw new Error('saved file carries page state');
+  console.log('Save this page: pristine file,', saved.length, 'bytes');
   console.log('PASS');
 } catch (e) { failed = e; console.log('FAIL:', e.message); }
 finally { await chrome.close(); }
