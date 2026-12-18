@@ -4,7 +4,7 @@
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Ubuntu,Roboto,sans-serif}
 main{max-width:56rem;margin:0 auto;padding:1.25rem 1rem 1rem}
 h1{font-size:1.5rem;margin:.2rem 0 .1rem}
-abbr{text-decoration:none}
+h1 .full{font-size:1rem;font-weight:400;opacity:.75}
 .lede{color:var(--mut);margin:0 0 1rem}
 button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.55rem .9rem;cursor:pointer}
 button.primary{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-size:1.1rem;padding:.8rem 1.4rem}
