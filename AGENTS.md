@@ -64,6 +64,12 @@ without it. When a scan misses something, add its shape to `test/scan.test.mjs`.
 
 ## State (2026-12-17)
 
-Chrome 159 (macOS): view-here shows the window and a whole-screen pick, Stop works (fake capture). Earlier builds: Firefox
-162.0.1 on Ubuntu 22.04.5 (X11) and on macOS captured a chosen window through their real pickers.
-The current simple page has not run in Firefox yet. Untested: Safari, Edge, Windows, Wayland.
+v0.2.1 live. Run through Firefox's real picker (Firefox 153.9.0 ESR, Debian 13 container, v0.2.0; see
+README): one window played live, Stop worked, Entire screen played. Chrome 159 (macOS): window and
+whole-screen picks play with a fake source, Save returns the page as loaded. Firefox 162.0.1 on macOS:
+the picker needs Screen Recording for Firefox.app in System Settings; the operator declined that
+(2026-12-17 19:05) and said to test in a container, so do that: no macOS privacy switch, no use of his
+screen. Container recipe that worked: `debian:stable-slim` on OrbStack's docker, `apt install
+firefox-esr xvfb xdotool x11-apps imagemagick openbox`, Xvfb :99, openbox (Firefox lists windows only
+with a window manager), `MOZ_DISABLE_CONTENT_SANDBOX=1`, drive with xdotool, screenshot with `import`.
+Untested: Safari, Edge, Windows, Wayland.

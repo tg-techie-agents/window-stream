@@ -1,6 +1,6 @@
 {
   "name": "window-stream",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Pick a window or screen and watch it live in a browser tab: one self-contained page, no network after it loads.",
   "private": true,
   "type": "module",

@@ -18,9 +18,10 @@ Only what has been run is listed (2026-12-17); everything else is untested, not 
 
 | Browser | Result |
 |---|---|
-| Chrome 159, macOS | the page shows the chosen window (Chrome's fake capture source) |
-| Firefox 162.0.1, Ubuntu 22.04.5 (X11, snap) | capturing a single window through Firefox's real picker worked (1280x781) on an earlier build of this page that shared the capture over WebRTC; the current page uses the same capture call but has not run there |
-| Firefox 162.0.1, macOS | capturing through macOS's window picker worked on that earlier build; the current page has not run there |
+| Firefox 153.9.0 ESR, Debian 13 (arm64, X11 virtual display with openbox, in a container), v0.2.0 | Firefox's own picker listed the windows and the screen; a single window (a 360x120 clock) played in the tab and its clock advanced; Stop worked; "Entire screen" also played. The content sandbox was off (`MOZ_DISABLE_CONTENT_SANDBOX=1`) because the container forbids it. |
+| Chrome 159, macOS | the page shows the chosen window and a whole-screen pick (Chrome's fake capture source); Save returns the page as it loaded |
+| Firefox 162.0.1, Ubuntu 22.04.5 (X11, snap) | a single window through Firefox's real picker worked (1280x781) on an earlier build that shared it over WebRTC; the current page has not run there |
+| Firefox 162.0.1, macOS | the picker appears and the capture needs macOS Screen Recording permission for Firefox. With it off, Firefox says "The object can not be found here" and the page now says what to allow. Not run through to a window on this build: the operator declined the permission (2026-12-17) |
 
 Not tested: Safari, Edge, Windows, Wayland sessions (Ubuntu 22.04's default desktop).
 

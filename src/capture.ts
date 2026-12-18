@@ -14,5 +14,9 @@ export function describeCapture(track: MediaStreamTrack): string {
   return kind + (s.width ? ' (' + s.width + '\u00d7' + s.height + ')' : '');
 }
 export function captureError(e: unknown): string {
-  return e instanceof Error && e.name === 'NotAllowedError' ? 'Nothing was chosen.' : 'Could not capture: ' + msgOf(e);
+  const name = e instanceof Error ? e.name : '';
+  if (name === 'NotAllowedError') return 'Nothing was chosen.';
+  // Firefox on a Mac says "not found" when macOS has not allowed it to record the screen.
+  if (name === 'NotFoundError') return 'The browser has nothing to offer. On a Mac, allow this browser under System Settings > Privacy & Security > Screen Recording, then restart it.';
+  return 'Could not capture: ' + msgOf(e);
 }
