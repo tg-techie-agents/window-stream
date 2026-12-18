@@ -8,7 +8,7 @@ const pristine = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 $('save').onclick = () => {
   const url = URL.createObjectURL(new Blob([pristine], { type: 'text/html' }));
   const a = document.createElement('a');
-  a.href = url; a.download = 'window-stream.html';
+  a.href = url; a.download = 'tlb.html';
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 };

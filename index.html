@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Stream windows and screens from your machine to the browser. One page, no network requests after it loads.">
 <meta name="color-scheme" content="light dark">
-<meta name="application-name" content="Window Stream">
+<meta name="application-name" content="TLB">
 <meta name="version" content="__VERSION__">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3QgeD0nMycgeT0nNicgd2lkdGg9JzI2JyBoZWlnaHQ9JzIwJyByeD0nMycgZmlsbD0nIzFiNWZkNicvPjxyZWN0IHg9JzcnIHk9JzEwJyB3aWR0aD0nMTgnIGhlaWdodD0nMTInIHJ4PScxLjUnIGZpbGw9JyNmZmYnLz48L3N2Zz4=">
-<title>Window Stream</title>
+<title>TLB: Tab Lookaside (video) Buffer</title>
 </head>
 <body>
 <main>
-  <h1>Window Stream</h1>
+  <h1><abbr title="Tab Lookaside (video) Buffer">TLB</abbr></h1>
   <p class="lede">Stream windows and screens from your machine to the browser&hellip; for those pesky system and streaming browser compatibility bugs. This page makes no network requests; save it to use offline.</p>
 
   <section class="panel">
@@ -23,7 +23,7 @@
     <video id="vw-video" muted playsinline autoplay controls hidden aria-label="What you chose"></video>
   </section>
 </main>
-<footer>Window Stream v__VERSION__ &middot; <button class="quiet" id="save">Save this page</button></footer>
+<footer>TLB v__VERSION__ <button class="quiet" id="save" title="Save this page" aria-label="Save this page">&darr;</button></footer>
 <script type="module" src="/src/view-main.ts"></script>
 </body>
 </html>

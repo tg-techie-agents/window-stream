@@ -1,4 +1,4 @@
-# Window Stream
+# TLB (Tab Lookaside (video) Buffer)
 
 One small self-contained HTML page: pick a window, see it live in this tab. After it loads it makes
 no network request (CSP `default-src 'none'`), so it works saved and offline. If `AGENTS.local.md`
@@ -13,9 +13,14 @@ screen; one button is the product. Adding network code needs his words.
 
 1. **One button, one window.** The first screen is a single "Choose a window" button; the chosen
    window plays in the tab. Anything that is not that stays out of the file, not just out of sight.
-   The footer carries the version and a discreet "Save this page" link, because the operator asked
+   The footer carries the version and a subtle ↓ button that saves the page (not a text link: operator,
+   2026-12-17 19:28: "Discrete download button meant subtle ... no call to attention but a ↓ button ...
+   not ... link"), because the operator asked
    (2026-12-17: "maybe have a discrete save button" and "missing basic artifact/website things like
-   version number , etc"). The page's copy is his wording; do not rewrite it.
+   version number , etc"). The page's copy is his wording; do not rewrite it. He renamed it from
+   "window stream" to "Tab Lookaside (video) Buffer" or "TLB" ("for funny/short", 2026-12-17 19:28);
+   the page shows TLB with the full name as its title and tooltip. The repo and Pages path keep
+   `window-stream` until he says to rename them (that changes the public URL).
 2. **Specific windows work; whole screens are allowed too.** Picking happens in the browser's own
    picker; the page never sees other windows and refuses nothing the person picks (operator,
    2026-12-17 18:37: "It's fine if it supports whole screens too .. it just has to support specific

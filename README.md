@@ -1,4 +1,4 @@
-# Window Stream
+# TLB (Tab Lookaside (video) Buffer)
 
 Stream windows and screens from your machine to the browser. One small HTML file. After it has loaded, the
 page makes no network requests at all: its Content-Security-Policy is `default-src 'none'`, so the
@@ -10,7 +10,7 @@ Live: https://tg-techie-agents.github.io/window-stream/ , or open `dist/index.ht
 
 Press "Choose a window". Your browser shows its own picker; the window or screen you pick plays in
 the tab. "Stop" ends it, "Full screen" fills the screen. The page never sees what you did not pick.
-"Save this page" (footer) downloads the page itself as it loaded, so it works offline.
+The small ↓ in the footer downloads the page itself as it loaded (`tlb.html`), so it works offline.
 
 ## Browsers
 
